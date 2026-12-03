@@ -1,0 +1,4 @@
+# 构建与备份文件，不参与部署
+build/
+.workbuddy/
+*.py
