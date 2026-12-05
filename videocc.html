@@ -98,9 +98,6 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--sb-accent) 45%
 .brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--latin);font-size:17px;font-weight:650;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
 .brand-mark{flex:none;width:26px;height:26px;border-radius:var(--r-sm);background:var(--accent-solid);display:grid;place-items:center;color:#fff}
 .brand-mark svg{width:16px;height:16px}
-/* InfoCard 新版品牌标记：蓝色圆角底 + 白色开口卡片 / I / 定位点 */
-body[data-page="infocard"] .brand-mark{background:#007AFF}
-body[data-page="infocard"] .brand-mark svg{width:20px;height:20px}
 .nav-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:24px;white-space:nowrap}
 .nav-links a{font-size:14px;font-weight:500;color:var(--ink-2);transition:color .2s;padding:4px 0}
 .nav-links a:hover{color:var(--ink)}
@@ -128,7 +125,6 @@ body[data-page="infocard"] .brand-mark svg{width:20px;height:20px}
   display:flex;align-items:center;justify-content:center;gap:var(--hero-logo-gap);
   transform:translateX(calc(-1 * (var(--hero-logo-size) + var(--hero-logo-gap)) / 2));
 }
-body[data-page="infocard"] .hero h1 .brand-line{--logo-bg:#007AFF}
 .hero h1 .hero-logo{
   flex:none;width:var(--hero-logo-size);height:var(--hero-logo-size);
   display:grid;place-items:center;border-radius:calc(var(--hero-logo-size) * .28);
