@@ -32,6 +32,11 @@ a:hover,.btn:hover{transform:translateY(-2px)}
 if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
 document.documentElement.setAttribute('data-theme',t)})();
 </script>
+<!--
+  访问统计预留位置：GitHub Pages 为纯静态托管，无法自建后端统计。
+  上线后如需统计，把所选服务（百度统计 / Umami / Cloudflare Web Analytics 等）
+  提供的 script 标签粘贴到此处即可。当前不加载任何脚本，不影响加载速度。
+-->
 </head>
 <body>
 <button class="theme" id="themeToggle" aria-label="切换明暗主题">◐</button>
@@ -41,8 +46,8 @@ document.documentElement.setAttribute('data-theme',t)})();
   <p>链接可能已失效，或者它从来没有存在过。不如回到首页，继续看看别的工具。</p>
   <div class="actions">
     <a class="primary" href="index.html">返回首页</a>
-    <a class="ghost" href="infocard/infocard.html">InfoCard</a>
-    <a class="ghost" href="videocc/videocc.html">VideoCC</a>
+    <a class="ghost" href="infocard.html">InfoCard</a>
+    <a class="ghost" href="videocc.html">VideoCC</a>
   </div>
 </main>
 <script>

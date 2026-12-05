@@ -6,9 +6,9 @@
 
 ```
 ./
-├── index.html                主页（blog）
-├── infocard/infocard.html    InfoCard 官网
-├── videocc/videocc.html      VideoCC 官网
+├── index.html                主页
+├── infocard.html             InfoCard 官网
+├── videocc.html              VideoCC 官网
 ├── 404.html                  404 页面
 ├── favicon.svg               站点图标
 ├── robots.txt
@@ -16,7 +16,7 @@
 ├── assets/
 │   ├── fonts/                共用字体（SIL OFL 1.1）
 │   └── img/                  共用图片（含 og-card.png 分享图）
-└── build/                    构建脚本、模板、备份（不参与部署）
+└── build/                    构建与验证脚本（不参与部署）
 ```
 
 ## 本地预览
@@ -31,19 +31,17 @@ python -m http.server 8000
 
 ## 部署（三步）
 
-### 第 1 步：替换域名
+### 第 1 步：域名
 
-买到域名后运行一次（把 `your-domain.com` 换成你的真实域名）：
+当前已设置为 GitHub Pages 用户站点地址 `cywl01.github.io`，无需再替换。
 
-```bash
-python build/set_domain.py your-domain.com
-```
-
-脚本会自动替换所有文件里的占位符，涉及：三个 HTML 的 canonical / OG / JSON-LD / twitter 标签、`robots.txt`、`sitemap.xml`、`README.md`。可重复执行，日后换域名再跑一次即可。
+日后若更换域名（例如买了独立域名），需全局替换所有文件里的旧域名 `cywl01.github.io`，涉及三个 HTML 的 canonical / OG / JSON-LD / twitter 标签、`robots.txt`、`sitemap.xml`。
 
 ### 第 2 步：上传
 
-把整个目录上传到静态托管平台（EdgeOne Pages / Vercel / Cloudflare Pages 等）。`build/` 目录不需要上传，已在 `.vercelignore` / `.cfignore` 中排除。
+**当前方式（GitHub Pages）**：本仓库即 `CYWL01.github.io`，把改动提交推送到 `main` 分支即可，Pages 会自动发布。`build/` 与 `.workbuddy/` 无需上传（已被 `.gitignore` 排除）。
+
+**若改用其他平台**（EdgeOne Pages / Vercel / Cloudflare Pages）：把发布目录上传到平台即可，根目录的 `.nojekyll`、403/404、`robots.txt`、`sitemap.xml` 都要一起带上。
 
 确认平台已启用 HTTPS。若平台默认给二级域名（如 `xxx.pages.dev`），可用它先跑通，再绑定自定义域名并重跑第 1 步。
 
@@ -77,7 +75,3 @@ python build/set_domain.py your-domain.com
 - 三个页面均支持明暗切换，右下角置顶置底按钮跟随主题色。
 - 共用字体：Noto Sans SC（中文）+ Inter（西文），均遵循 SIL Open Font License 1.1。
 - 字体许可全文见各 HTML 的 `<style>` 开头注释。
-
-## 备份
-
-`build/singlefile_backup/` 保留三个原始单文件 HTML（字体 base64 内嵌），可用于离线分发。
