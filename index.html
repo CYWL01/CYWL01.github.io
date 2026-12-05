@@ -287,7 +287,10 @@ svg{display:block}
 .win-row time{font-family:var(--font-en);font-size:6.5px;color:var(--ink-faint)}
 .tool-body{display:flex;flex-direction:column;flex:1;padding:26px 26px 28px}
 .tool-tag{display:inline-flex;align-self:flex-start;padding:4px 11px;border-radius:var(--r-pill);background:var(--red-soft);color:var(--red-deep);font-family:var(--font-en);font-size:9px;font-weight:700;letter-spacing:.13em}
-.tool-body h3{font-family:var(--font-en);font-size:30px;line-height:1;letter-spacing:.02em;font-weight:700;margin-top:16px}
+.tool-body h3{display:flex;align-items:center;gap:.14em;font-family:var(--font-en);font-size:30px;line-height:1;letter-spacing:.02em;font-weight:700;margin-top:16px}
+.tool-logo{flex:none;width:1em;height:1em;display:grid;place-items:center;border-radius:.28em;background:var(--logo-bg);color:#fff;padding:.1em}
+.tool-logo svg{width:100%;height:100%}
+.tool-name{background:linear-gradient(100deg,var(--logo-bg) 0%,var(--red-deep) 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--red-deep)}
 .tool-tagline{margin-top:13px;font-family:var(--font-cn);font-size:15px;font-weight:650}
 .tool-desc{margin-top:10px;font-family:var(--font-cn);font-size:12.5px;line-height:1.85;color:var(--ink-soft)}
 .features{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 24px}
@@ -417,6 +420,7 @@ svg{display:block}
 /* === TOOL CARD BRAND PALETTES === */
 /* InfoCard -> blue (matches infocard.html) */
 .tool-card[data-brand="infocard"]{
+  --logo-bg:#007AFF;
   --red:#3E78B0;--red-deep:#255784;--red-soft:#e8f0f7;
   --visual-a:#e8f0f7;--visual-b:#f6f9fc;
   --ring-line:rgba(62,120,176,.12);--card-focus-ring:0 0 0 3px rgba(62,120,176,.36);
@@ -436,6 +440,7 @@ svg{display:block}
 }
 /* VideoCC -> mint green (matches videocc.html) */
 .tool-card[data-brand="videocc"]{
+  --logo-bg:#1f754f;
   --red:#2f9e6e;--red-deep:#1f754f;--red-soft:#e8f5ee;
   --visual-a:#e8f5ee;--visual-b:#f6faf8;
   --ring-line:rgba(47,158,110,.12);--card-focus-ring:0 0 0 3px rgba(47,158,110,.36);
@@ -447,6 +452,7 @@ svg{display:block}
 .tool-card[data-brand="videocc"] .win-bar i:nth-child(2){background:rgba(47,158,110,.6)}
 .tool-card[data-brand="videocc"] .win-bar i:nth-child(3){background:rgba(47,158,110,.38)}
 [data-theme="dark"] .tool-card[data-brand="videocc"]{
+  --logo-bg:#2b8c62;
   --red:#5fc99a;--red-deep:#8fe0b6;--red-soft:rgba(95,201,154,.14);
   --visual-a:#252528;--visual-b:#1c1c1e;
   --ring-line:rgba(95,201,154,.16);--card-focus-ring:0 0 0 3px rgba(95,201,154,.4);
@@ -729,7 +735,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--c-brand-ink) 4
         </div>
         <div class="tool-body">
           <span class="tool-tag">WINDOWS</span>
-          <h3>InfoCard</h3>
+          <h3><span class="tool-logo"><svg viewBox="0 0 512 512" fill="none" aria-hidden="true"><path d="M416 192V152Q416 96 360 96H152Q96 96 96 152V360Q96 416 152 416H360Q416 416 416 360V320" stroke="currentColor" stroke-width="44" stroke-linecap="round"/><rect x="232" y="176" width="48" height="160" rx="24" fill="currentColor"/><circle cx="416" cy="256" r="18" fill="#64D2FF"/></svg></span><span class="tool-name">InfoCard</span></h3>
           <p class="tool-tagline">复制过的一切，都值得被留住。</p>
           <p class="tool-desc">剪贴板历史、截图标注、离线 OCR 与企业信息卡片。数据全部留在本机，快、稳、私密。</p>
           <ul class="features" aria-hidden="true">
@@ -767,7 +773,7 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--c-brand-ink) 4
         </div>
         <div class="tool-body">
           <span class="tool-tag">WINDOWS</span>
-          <h3>VideoCC</h3>
+          <h3><span class="tool-logo"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="5" y="10" width="16" height="28" rx="4" fill="currentColor"/><path d="M11 18l6 6-6 6z" fill="var(--logo-bg)"/><rect x="25" y="10" width="18" height="28" rx="4" fill="currentColor" opacity=".72"/><path d="M29 19h10M29 25h7M29 31h10" stroke="var(--logo-bg)" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="tool-name">VideoCC</span></h3>
           <p class="tool-tagline">让每一集字幕，都找到自己的位置。</p>
           <p class="tool-desc">批量整理视频字幕。文件名评分匹配加上 AI 跨语言识别，三种操作模式，零依赖单文件。</p>
           <ul class="features" aria-hidden="true">
