@@ -1,6 +1,6 @@
 # CYWL01 工具站
 
-三个工具官网 + 主页的静态站点。所有页面为纯静态 HTML，可部署到任意静态托管平台。
+两个工具官网（InfoCard / VideoCC）+ 主页的静态站点。所有页面为纯静态 HTML，可部署到任意静态托管平台。
 
 ## 目录结构
 
@@ -16,7 +16,8 @@
 ├── assets/
 │   ├── fonts/                共用字体（SIL OFL 1.1）
 │   └── img/                  共用图片（含 og-card.png 分享图）
-└── build/                    构建与验证脚本（不参与部署）
+├── .nojekyll                 GitHub Pages 跳过 Jekyll 构建
+└── build/                    本地工作目录（构建脚本、缓存与备份，约 470 MB，不参与部署）
 ```
 
 ## 本地预览
@@ -41,7 +42,7 @@ python -m http.server 8000
 
 **当前方式（GitHub Pages）**：本仓库即 `CYWL01.github.io`，把改动提交推送到 `main` 分支即可，Pages 会自动发布。`build/` 与 `.workbuddy/` 无需上传（已被 `.gitignore` 排除）。
 
-**若改用其他平台**（EdgeOne Pages / Vercel / Cloudflare Pages）：把发布目录上传到平台即可，根目录的 `.nojekyll`、403/404、`robots.txt`、`sitemap.xml` 都要一起带上。
+**若改用其他平台**（EdgeOne Pages / Vercel / Cloudflare Pages）：把发布目录上传到平台即可，根目录的 `.nojekyll`、`404.html`、`robots.txt`、`sitemap.xml` 都要一起带上。
 
 确认平台已启用 HTTPS。若平台默认给二级域名（如 `xxx.pages.dev`），可用它先跑通，再绑定自定义域名并重跑第 1 步。
 
@@ -60,12 +61,12 @@ python -m http.server 8000
 
 ## SEO 已实现项
 
-- `title` / `description`（74–89 字）/ `canonical`
+- `title` / `description`（67–89 字）/ `canonical`
 - Open Graph 与 Twitter Card（含 `og:image` 分享图）
 - JSON-LD 结构化数据：首页 WebSite + ItemList，工具页 SoftwareApplication
 - 语义化标签：`header` / `nav` / `main` / `section` / `article` / `footer`
 - `robots.txt` / `sitemap.xml` / 自定义 404
-- 性能优化：字体共用缓存 + preload、截图 WebP、gzip 后 HTML 仅 12–17 KB
+- 性能优化：字体共用缓存 + preload、内联 SVG 界面示意（无位图截图）、gzip 后 HTML 更小
 - 明暗切换偏好存于 `localStorage` 的 `cywl-theme` 键
 
 后续可补充：各工具页的 FAQ 与功能对比表、GitHub 仓库 README 中加官网链接（高质量外链）。
