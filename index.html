@@ -398,49 +398,101 @@ svg{display:block}
 
 
 
-/* === TOOL CARD BRAND PALETTES === */
-/* InfoCard -> blue (matches infocard.html) */
+/* === TOOL CARD BRAND PALETTE (derived from brand tokens) === */
+/* 1) 品牌 token：与各工具站点同源，改色只改这 4 个值
+      infocard.html / videocc.html 的 --accent / --accent-solid / --accent-hi / --accent-soft */
 .tool-card[data-brand="infocard"]{
-  --logo-bg:#007AFF;
-  --red:#3E78B0;--red-deep:#255784;--red-soft:#e8f0f7;
-  --visual-a:#e8f0f7;--visual-b:#f6f9fc;
-  --ring-line:rgba(62,120,176,.12);--card-focus-ring:0 0 0 3px rgba(62,120,176,.36);
-  --brand-ring-hover:#255784;--brand-glow:rgba(62,120,176,.28);
-  --card-surface:#f2f7fc;--card-surface-hover:#e9f2fb;
+  --accent:#007AFF;--accent-solid:#007AFF;--accent-hi:#64D2FF;--accent-soft:rgba(0,122,255,.10);
 }
-.tool-card[data-brand="infocard"] .win-bar i{background:rgba(62,120,176,.28)}
-.tool-card[data-brand="infocard"] .win-bar i:first-child{background:#3E78B0}
-.tool-card[data-brand="infocard"] .win-bar i:nth-child(2){background:rgba(62,120,176,.6)}
-.tool-card[data-brand="infocard"] .win-bar i:nth-child(3){background:rgba(62,120,176,.38)}
-[data-theme="dark"] .tool-card[data-brand="infocard"]{
-  --red:#86B9E6;--red-deep:#B4D8F4;--red-soft:rgba(134,185,230,.14);
-  --visual-a:#252528;--visual-b:#1c1c1e;
-  --ring-line:rgba(134,185,230,.16);--card-focus-ring:0 0 0 3px rgba(134,185,230,.4);
-  --brand-ring-hover:#B4D8F4;--brand-glow:rgba(134,185,230,.32);
-  --card-surface:#1c1c1e;--card-surface-hover:#242426;
-}
-/* VideoCC -> mint green (matches videocc.html) */
 .tool-card[data-brand="videocc"]{
-  --logo-bg:#1f754f;
-  --red:#2f9e6e;--red-deep:#1f754f;--red-soft:#e8f5ee;
-  --visual-a:#e8f5ee;--visual-b:#f6faf8;
-  --ring-line:rgba(47,158,110,.12);--card-focus-ring:0 0 0 3px rgba(47,158,110,.36);
-  --brand-ring-hover:#1f754f;--brand-glow:rgba(47,158,110,.28);
-  --card-surface:#f1f9f5;--card-surface-hover:#e7f4ec;
+  --accent:#1f754f;--accent-solid:#1f754f;--accent-hi:#5fc195;--accent-soft:rgba(31,117,79,.10);
 }
-.tool-card[data-brand="videocc"] .win-bar i{background:rgba(47,158,110,.28)}
-.tool-card[data-brand="videocc"] .win-bar i:first-child{background:#2f9e6e}
-.tool-card[data-brand="videocc"] .win-bar i:nth-child(2){background:rgba(47,158,110,.6)}
-.tool-card[data-brand="videocc"] .win-bar i:nth-child(3){background:rgba(47,158,110,.38)}
+[data-theme="dark"] .tool-card[data-brand="infocard"]{
+  --accent:#64D2FF;--accent-solid:#007AFF;--accent-hi:#A5E6FF;--accent-soft:rgba(100,210,255,.13);
+}
 [data-theme="dark"] .tool-card[data-brand="videocc"]{
-  --logo-bg:#2b8c62;
-  --red:#5fc99a;--red-deep:#8fe0b6;--red-soft:rgba(95,201,154,.14);
-  --visual-a:#252528;--visual-b:#1c1c1e;
-  --ring-line:rgba(95,201,154,.16);--card-focus-ring:0 0 0 3px rgba(95,201,154,.4);
-  --brand-ring-hover:#8fe0b6;--brand-glow:rgba(95,201,154,.32);
-  --card-surface:#1c1c1e;--card-surface-hover:#242426;
+  --accent:#7bc8a4;--accent-solid:#2b8c62;--accent-hi:#c2efdb;--accent-soft:rgba(123,200,164,.13);
 }
-/* === END TOOL CARD BRAND PALETTES === */
+
+/* 2) 由 token 派生卡片配色：两个工具共用一套规则，不再逐个手调
+      --red / --red-deep / --red-soft 沿用旧变量名承载品牌色，避免改动卡片结构样式 */
+.tool-card[data-brand]{
+  --tc-base:#ffffff;
+  --logo-bg:var(--accent-solid);
+  --red:var(--accent);
+  --red-deep:color-mix(in srgb,var(--accent) 76%,#0a0a0a);
+  --red-soft:color-mix(in srgb,var(--accent) 10%,#ffffff);
+  --card-line:color-mix(in srgb,var(--accent) 24%,transparent);
+  --visual-a:color-mix(in srgb,var(--accent) 12%,var(--tc-base));
+  --visual-b:color-mix(in srgb,var(--accent) 4%,var(--tc-base));
+  --ring-line:color-mix(in srgb,var(--accent) 14%,transparent);
+  --card-focus-ring:0 0 0 3px color-mix(in srgb,var(--accent) 36%,transparent);
+  --brand-ring-hover:color-mix(in srgb,var(--accent) 72%,#ffffff);
+  --brand-glow:color-mix(in srgb,var(--accent) 30%,transparent);
+  --card-surface:color-mix(in srgb,var(--accent) 4%,var(--tc-base));
+  --card-surface-hover:color-mix(in srgb,var(--accent) 8%,var(--tc-base));
+}
+[data-theme="dark"] .tool-card[data-brand]{
+  --tc-base:#191b1e;
+  --red-deep:var(--accent-hi);
+  --red-soft:color-mix(in srgb,var(--accent) 16%,transparent);
+  --card-line:color-mix(in srgb,var(--accent) 26%,transparent);
+  --ring-line:color-mix(in srgb,var(--accent) 20%,transparent);
+  --card-focus-ring:0 0 0 3px color-mix(in srgb,var(--accent) 42%,transparent);
+  --brand-ring-hover:var(--accent);
+  --brand-glow:color-mix(in srgb,var(--accent) 32%,transparent);
+}
+/* 窗口示意条与标题跟随品牌色（标题不再做渐变：渐变尾色在白底过不了对比度） */
+.tool-card[data-brand] .win-bar i{background:color-mix(in srgb,var(--accent) 28%,transparent)}
+.tool-card[data-brand] .win-bar i:first-child{background:var(--accent)}
+.tool-card[data-brand] .win-bar i:nth-child(2){background:color-mix(in srgb,var(--accent) 60%,transparent)}
+.tool-card[data-brand] .win-bar i:nth-child(3){background:color-mix(in srgb,var(--accent) 38%,transparent)}
+.tool-card[data-brand] .tool-name{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--accent)}
+
+/* 3) 兜底：不支持 color-mix() 的旧浏览器（Chrome <111 / Safari <16.2 / Firefox <113）
+      不给静态值的话，卡片底会变透明、hover 边框回落到文字色、窗口圆点直接丢失。
+      下列数值是上面派生规则的预计算结果，改主题色时要同步重算这一段。 */
+@supports not (color: color-mix(in srgb, #000 50%, #fff)){
+  .tool-card[data-brand="infocard"]{
+    --red-deep:#025FC4;--red-soft:#E6F2FF;
+    --card-line:rgba(0,122,255,.24);--ring-line:rgba(0,122,255,.14);
+    --card-focus-ring:0 0 0 3px rgba(0,122,255,.36);
+    --brand-ring-hover:#479FFF;--brand-glow:rgba(0,122,255,.30);
+    --visual-a:#E0EFFF;--visual-b:#F5FAFF;
+    --card-surface:#F5FAFF;--card-surface-hover:#EBF4FF;
+  }
+  .tool-card[data-brand="videocc"]{
+    --red-deep:#1A5B3E;--red-soft:#E9F1ED;
+    --card-line:rgba(31,117,79,.24);--ring-line:rgba(31,117,79,.14);
+    --card-focus-ring:0 0 0 3px rgba(31,117,79,.36);
+    --brand-ring-hover:#5E9C80;--brand-glow:rgba(31,117,79,.30);
+    --visual-a:#E4EEEA;--visual-b:#F6F9F8;
+    --card-surface:#F6F9F8;--card-surface-hover:#EDF4F1;
+  }
+  [data-theme="dark"] .tool-card[data-brand="infocard"]{
+    --red-soft:rgba(100,210,255,.16);
+    --card-line:rgba(100,210,255,.26);--ring-line:rgba(100,210,255,.20);
+    --card-focus-ring:0 0 0 3px rgba(100,210,255,.42);
+    --brand-ring-hover:#64D2FF;--brand-glow:rgba(100,210,255,.32);
+    --visual-a:#223139;--visual-b:#1C2227;
+    --card-surface:#1C2227;--card-surface-hover:#1F2A30;
+  }
+  [data-theme="dark"] .tool-card[data-brand="videocc"]{
+    --red-soft:rgba(123,200,164,.16);
+    --card-line:rgba(123,200,164,.26);--ring-line:rgba(123,200,164,.20);
+    --card-focus-ring:0 0 0 3px rgba(123,200,164,.42);
+    --brand-ring-hover:#7bc8a4;--brand-glow:rgba(123,200,164,.32);
+    --visual-a:#25302E;--visual-b:#1D2223;
+    --card-surface:#1D2223;--card-surface-hover:#212929;
+  }
+  /* 圆点：用 opacity 表达色阶，替代 color-mix 的透明度（background 必须逐条写明，
+     color-mix 那条规则特异性更高，声明失效后会落到 transparent） */
+  .tool-card[data-brand] .win-bar i{background:var(--accent);opacity:.28}
+  .tool-card[data-brand] .win-bar i:first-child{background:var(--accent);opacity:1}
+  .tool-card[data-brand] .win-bar i:nth-child(2){background:var(--accent);opacity:.6}
+  .tool-card[data-brand] .win-bar i:nth-child(3){background:var(--accent);opacity:.38}
+}
+/* === END TOOL CARD BRAND PALETTE === */
 /* BEGIN GENERATED */
 
 /* ===== CYWL01 共享设计系统 v3 · 三站统一 ===== */
