@@ -584,14 +584,20 @@ body[data-page="videocc"]{--c-brand:#1f754f;--c-brand-ink:#1f754f}
 
 /* ---- 页脚：三站同结构同链接集 ---- */
 .cfooter{border-top:1px solid var(--c-line);padding:36px 0;background:var(--c-bg)}
-.cfoot-in{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
-.cfoot-brand{display:flex;align-items:center;gap:10px;font-family:var(--c-font-en);font-size:16px;font-weight:700;color:var(--c-ink)}
+.cfoot-in{display:grid;grid-template-columns:1fr auto;gap:26px 44px;align-items:start}
+.cfoot-brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--c-font-en);font-size:16px;font-weight:700;color:var(--c-ink)}
 .cfoot-dot{width:10px;height:10px;border-radius:50%;background:var(--c-brand)}
 .cfoot-slogan{font-size:13px;color:var(--c-ink-soft);margin-top:8px}
-.cfoot-links{display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-end}
+/* 页脚导航分两组：本站一组；「我的其他工具」单独一组，竖线隔开并带标签 */
+.cfoot-nav{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:flex-end;gap:26px clamp(24px,3.2vw,44px)}
+.cfoot-label{display:block;margin-bottom:9px;font-family:var(--c-font-en);font-size:10.5px;font-weight:600;letter-spacing:.16em;color:var(--c-ink-faint)}
+.cfoot-links{display:flex;gap:18px;flex-wrap:wrap}
 .cfoot-links a{font-size:13px;color:var(--c-ink-soft);white-space:nowrap}
 .cfoot-links a:hover,.cfoot-links a[aria-current="page"]{color:var(--c-brand-ink)}
 .cfoot-links a[aria-current="page"]{font-weight:650}
+.cfoot-other{padding-left:clamp(22px,3vw,34px);border-left:1px solid var(--c-line)}
+.cfoot-other .cfoot-links a{display:inline-flex;align-items:baseline;gap:8px}
+.cfoot-other .cfoot-links a span{font-size:11px;color:var(--c-ink-faint)}
 .cfoot-meta{grid-column:1 / -1;border-top:1px solid var(--c-line);padding-top:20px;font-size:12px;line-height:1.8;color:var(--c-ink-faint)}
 
 /* ---- 浮动按钮 / 入场 ---- */
@@ -621,7 +627,8 @@ body[data-page="videocc"]{--c-brand:#1f754f;--c-brand-ink:#1f754f}
   .chead{margin-bottom:32px}
   .chead h2{font-size:clamp(24px,6vw,32px)}
   .cfoot-in{grid-template-columns:1fr}
-  .cfoot-links{justify-content:flex-start}
+  .cfoot-nav{justify-content:flex-start}
+  .cfoot-other{width:100%;padding-left:0;border-left:none;border-top:1px solid var(--c-line);padding-top:16px;margin-top:2px}
 }
 @media(prefers-reduced-motion:reduce){
   .creveal{opacity:1;transform:none;transition:none}
@@ -871,11 +878,9 @@ html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--c-brand-ink) 4
 
 <footer class="cfooter">
   <div class="cwrap cfoot-in">
-    <div><div class="cfoot-brand"><span class="cfoot-dot"></span>CYWL01 首页</div>
+    <div><div class="cfoot-brand"><span class="cfoot-dot"></span>CYWL01</div>
       <div class="cfoot-slogan">做点有用的工具，把时间留给生活。</div></div>
-    <nav class="cfoot-links" aria-label="站点导航">
-<a href="index.html" aria-current="page">CYWL01 首页</a><a href="infocard.html">InfoCard</a><a href="videocc.html">VideoCC</a><a href="https://github.com/CYWL01">GitHub 仓库</a>
-    </nav>
+    <div class="cfoot-nav"><div class="cfoot-group"><b class="cfoot-label">本站</b><div class="cfoot-links"><a href="index.html" aria-current="page">首页</a><a href="#about">关于</a><a href="#support">支持与合作</a><a href="https://github.com/CYWL01">GitHub</a></div></div><div class="cfoot-group cfoot-other"><b class="cfoot-label">我的其他工具</b><div class="cfoot-links"><a href="infocard.html">InfoCard<span>剪贴板与信息卡片</span></a><a href="videocc.html">VideoCC<span>批量整理视频字幕</span></a></div></div></div>
     <div class="cfoot-meta">© 2026 CYWL01 · 工具与内容仅供个人免费使用 · 字体：Noto Sans SC / Inter（SIL OFL 1.1）</div>
   </div>
 </footer>
