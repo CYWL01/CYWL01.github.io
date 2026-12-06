@@ -22,7 +22,7 @@
 │   ├── fonts/                共用字体（SIL OFL 1.1）
 │   └── img/                  共用图片（含 og-card.png 分享图）
 ├── .nojekyll                 GitHub Pages 跳过 Jekyll 构建
-└── build/                    本地工作目录（构建脚本、截图缓存与备份，约 80 MB，不参与部署）
+└── build/                    本地工作目录（构建脚本与临时截图，不参与部署，体积随缓存增长）
 ```
 
 ## 本地预览
