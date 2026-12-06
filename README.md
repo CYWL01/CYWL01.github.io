@@ -10,17 +10,19 @@
 ├── infocard.html             InfoCard 官网
 ├── videocc.html              VideoCC 官网
 ├── 404.html                  404 页面
+├── README.md                 本文件（维护约定）
 ├── favicon.svg               站点图标（红底白 C，主页与 404 使用）
 ├── favicon.ico               兜底图标（32×32，apple-touch-icon 与老浏览器）
 ├── icon-infocard.svg         InfoCard 标签页图标（蓝底品牌 mark）
 ├── icon-videocc.svg          VideoCC 标签页图标（绿底品牌 mark）
 ├── robots.txt
 ├── sitemap.xml
+├── .gitignore / .cfignore / .vercelignore   忽略 build/ 与本地工作文件
 ├── assets/
 │   ├── fonts/                共用字体（SIL OFL 1.1）
 │   └── img/                  共用图片（含 og-card.png 分享图）
 ├── .nojekyll                 GitHub Pages 跳过 Jekyll 构建
-└── build/                    本地工作目录（构建脚本、缓存与备份，约 470 MB，不参与部署）
+└── build/                    本地工作目录（构建脚本、截图缓存与备份，约 80 MB，不参与部署）
 ```
 
 ## 本地预览
@@ -96,6 +98,7 @@ python -m http.server 8000
 - `<style>` 里的每条规则，必须在同一文件的 `class="..."` 中出现；`class="..."` 里用到的类，样式也应存在。
 - 唯一例外：`in`、`show` 是 JS 用 `classList.add/toggle` 动态加的，不写在标记里，**不能当死代码删掉**。
 - 改版时把旧组件样式一起删，不要“留着以后可能用”。确实要预留组件，就在同一次改动里把标记带上。
+- 不要整段粘贴 CSS：同一份规则或同一组主题变量在一个文件里只能出现一次（首页历史上出现过 3 份相同的浮层配色块和 2 份基础 reset）。
 
 **3. SVG 图标按需保留**
 - 每页一个 sprite（`<svg class="*-sprite">`），symbol 只保留被 `<use href="#id">` 引用的；增删图标必须成对。
@@ -121,15 +124,15 @@ python -m http.server 8000
 - 标签页图标只由 `<head>` 里的 `<link rel="icon">` 决定，跟页面内的 logo、`.brand-mark` 无关。历史上四页共用一句 `favicon.svg`，结果 InfoCard 和 VideoCC 的标签页全都显示红底白 C 的站点标。
 - 归属固定为：`index.html`、`404.html` → `favicon.svg`；`infocard.html` → `icon-infocard.svg`；`videocc.html` → `icon-videocc.svg`。每页再加一行 `<link rel="apple-touch-icon" href="favicon.ico">`。
 - 三个图标文件里的造型必须直接取自页面已有的品牌图形（InfoCard 的方框 + 竖条 + 亮点、VideoCC 的双胶片 + 字幕线），底色分别用品牌色 `#007AFF`、`#1f754f`，站点标用 `#c1121f`。**不要新设计图形，也不要让三页再指向同一个文件。**
-- SVG 图标是 64×64、`rx=14` 的圆角底，图形本身居中；改图标时 href 的 `?v=` 必须递增（现在是 `?v=2`），否则浏览器和 GitHub Pages CDN 会继续用旧缓存，线上看着像没改。
+- SVG 图标是 64×64 的圆角底（两个品牌图标 `rx=14`，站点标 `rx=16`），图形本身居中；改图标时 href 的 `?v=` 必须递增（现在是 `?v=2`），否则浏览器和 GitHub Pages CDN 会继续用旧缓存，线上看着像没改。
 - 标签页仍显示旧图标时，先无痕窗口或硬刷新（Ctrl+F5）再看，不要直接判定部署失败。
 
 **8. 资源**
-- `assets/fonts/`：`cywl-sans-sc.woff2`、`cywl-sans.woff2`，两页共用，通过相对路径加载（`file://` 打开会被浏览器拦字体，用本地服务器预览）。
+- `assets/fonts/`：`cywl-sans-sc.woff2`、`cywl-sans.woff2`，三页共用（index / infocard / videocc），通过相对路径加载（`file://` 打开会被浏览器拦字体，用本地服务器预览）。
 - `assets/img/`：只保留 `og-card.png`，仅用于 `og:image` / `twitter:image`，页面上不显示。
 - 首页工具卡标题结构固定为 `h3 > span.tool-logo + span.tool-name`，徽标底色取 `--logo-bg`，不要退回纯文本标题。
 
-**9. 提交前自检（四条都要过）**
+**9. 提交前自检（全部要过）**
 ```powershell
 # 花括号配平
 foreach ($f in "index.html","infocard.html","videocc.html","404.html") {
@@ -144,5 +147,16 @@ Select-String -Path *.html -Pattern 'rel="icon"' | ForEach-Object { "$($_.Filena
 #   取 <symbol id="x"> 集合与 <use href="#x"> 集合做差集
 # 死 CSS：应输出空
 #   <style> 里的 .xxx 若在同文件 class="..." 中找不到，且不是 in/show，就是死代码
+# 反向：标记里用了却没有规则的类，也应输出空
+# 未引用变量：应输出空（定义了却没被 var(--x) 引用的自定义属性）
+foreach ($f in "index.html","infocard.html","videocc.html") {
+  $t = Get-Content $f -Raw
+  $css = ([regex]::Matches($t,'(?s)<style[^>]*>(.*?)</style>') | ForEach-Object { $_.Groups[1].Value }) -join "`n"
+  $css = [regex]::Replace($css,'(?s)/\*.*?\*/','')
+  [regex]::Matches($css,'(--[\w-]+)\s*:') | ForEach-Object {
+    $v = $_.Groups[1].Value
+    if (([regex]::Matches($t,'var\(\s*' + [regex]::Escape($v) + '\s*[,)]')).Count -eq 0) { "$f $v" }
+  }
+}
 ```
 本地预览 `python -m http.server 8000`，桌面 1440 与窄屏 700 各看一遍再推。
