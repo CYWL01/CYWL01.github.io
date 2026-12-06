@@ -1,52 +1,221 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
 <title>404 — 页面走丢了</title>
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="favicon.ico">
 <style>
+/* ================================================================================
+   字体许可 / FONT LICENSES
+   中文 CYWL Sans SC = Noto Sans SC (SIL OFL 1.1), https://github.com/notofonts/noto-cjk
+   西文 CYWL Sans = Inter Variable (SIL OFL 1.1), https://github.com/rsms/inter
+   SIL Open Font License 1.1 允许免费商用与嵌入网页，字体不单独出售。
+   ================================================================================ */
+@font-face{font-family:"CYWL Sans SC";src:url("assets/fonts/cywl-sans-sc.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"CYWL Sans";src:url("assets/fonts/cywl-sans.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  --bg:#fbfbfc;
+  --ink:#14161a;
+  --ink-2:#5c636e;
+  --ink-3:#8b929c;
+  --line:rgba(20,22,26,.10);
+  --surface:#ffffff;
+  --brand:#c1121f;
+  --brand-deep:#9e0f1a;
+  --brand-soft:rgba(193,18,31,.09);
+  --font-cn:"CYWL Sans SC","CYWL Sans",sans-serif;
+  --font-en:"CYWL Sans","CYWL Sans SC",sans-serif;
+  --r-pill:9999px;
+  --ease:cubic-bezier(.28,.68,.24,1);
+}
+html[data-theme="dark"]{
+  --bg:#0e0e10;
+  --ink:#f5f5f7;
+  --ink-2:#a1a1a6;
+  --ink-3:#7c7c82;
+  --line:rgba(255,255,255,.12);
+  --surface:#18181b;
+  --brand:#e53542;
+  --brand-deep:#f04552;
+  --brand-soft:rgba(229,53,66,.14);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fafafa;--ink:#1d1d1f;--muted:#6e6e73;--line:#e5e5e7;--accent:#c1121f;--card:#fff}
-html[data-theme="dark"]{--bg:#000;--ink:#f5f5f7;--muted:#a1a1a6;--line:#38383a;--card:#1d1d1f}
-body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-     min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;transition:background .4s,color .4s}
-main{text-align:center;max-width:520px}
-.code{font-size:clamp(88px,20vw,160px);font-weight:600;letter-spacing:-.06em;line-height:1;color:var(--ink)}
-h1{font-size:24px;font-weight:600;margin:24px 0 12px}
-p{color:var(--muted);font-size:16px;line-height:1.7;margin-bottom:32px}
-.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.primary{background:var(--accent);color:#fff}
-.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.theme{position:fixed;top:24px;right:24px;width:44px;height:44px;border-radius:50%;
-       background:var(--card);border:1px solid var(--line);color:var(--ink)}
-@media(max-width:600px){.code{font-size:96px}}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  background-color:var(--bg);
+  background-image:radial-gradient(58% 46% at 50% -4%,var(--brand-soft),transparent 72%);
+  background-repeat:no-repeat;
+  color:var(--ink);
+  font-family:var(--font-cn);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .35s,color .35s;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block}
+
+/* 顶栏 */
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:20px clamp(20px,5vw,48px);
+}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-en);font-size:15px;font-weight:650;letter-spacing:.01em}
+.brand-mark{flex:none;width:26px;height:26px;border-radius:8px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700;line-height:1;font-family:var(--font-en)}
+.toggle{
+  width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--surface);
+  border:1px solid var(--line);
+  color:var(--ink-2);
+  transition:border-color .2s,color .2s,transform .2s var(--ease);
+}
+.toggle:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px)}
+.toggle svg{width:17px;height:17px}
+.toggle .i-sun{display:none}
+html[data-theme="dark"] .toggle .i-sun{display:block}
+html[data-theme="dark"] .toggle .i-moon{display:none}
+
+/* 主体 */
+.main{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(24px,6vh,56px) clamp(20px,5vw,48px) clamp(40px,8vh,80px);
+}
+.panel{max-width:620px;width:100%;text-align:center}
+.eyebrow{
+  display:inline-block;
+  font-family:var(--font-en);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+}
+.code{
+  margin:18px 0 0;
+  font-family:var(--font-en);
+  font-size:clamp(96px,21vw,188px);
+  font-weight:700;
+  line-height:.86;
+  letter-spacing:-.055em;
+  color:var(--brand);
+}
+.title{
+  margin:clamp(18px,3.5vh,30px) 0 0;
+  font-size:clamp(22px,3.4vw,30px);
+  font-weight:680;
+  letter-spacing:-.02em;
+  line-height:1.3;
+}
+.lead{
+  margin:14px auto 0;
+  max-width:26em;
+  font-size:clamp(13.5px,1.6vw,15px);
+  line-height:1.85;
+  color:var(--ink-2);
+}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(26px,5vh,38px)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:0 24px;border-radius:var(--r-pill);
+  font-size:14px;font-weight:620;letter-spacing:.01em;
+  transition:transform .24s var(--ease),background .2s,border-color .2s,color .2s;
+}
+.btn svg{width:15px;height:15px}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 14px 28px -18px var(--brand)}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+
+/* 站内快捷入口 */
+.links{
+  display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:center;
+  margin-top:clamp(26px,4.5vh,36px);
+  padding-top:22px;
+  border-top:1px solid var(--line);
+}
+.links a{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12.5px;color:var(--ink-2);
+  transition:color .2s;
+}
+.links a span{color:var(--ink-3);transition:transform .2s var(--ease),color .2s}
+.links a:hover{color:var(--brand)}
+.links a:hover span{color:var(--brand);transform:translateX(2px)}
+
+/* 页脚 */
+.foot{
+  padding:0 clamp(20px,5vw,48px) 26px;
+  text-align:center;
+  font-size:11.5px;
+  line-height:1.8;
+  color:var(--ink-3);
+}
+
+@media(max-width:600px){
+  .top{padding:16px 20px}
+  .code{font-size:clamp(88px,26vw,120px)}
+  .btn{flex:1 1 0;min-width:132px;padding:0 18px}
+  .links{gap:10px 18px}
+  .links a{font-size:12px}
+  .links a span{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none !important}
+}
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem('cywl-theme')}catch(e){}
 if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
 document.documentElement.setAttribute('data-theme',t)})();
 </script>
-<!--
-  访问统计预留位置：GitHub Pages 为纯静态托管，无法自建后端统计。
-  上线后如需统计，把所选服务（百度统计 / Umami / Cloudflare Web Analytics 等）
-  提供的 script 标签粘贴到此处即可。当前不加载任何脚本，不影响加载速度。
--->
 </head>
 <body>
-<button class="theme" id="themeToggle" aria-label="切换明暗主题">◐</button>
-<main>
-  <div class="code">404</div>
-  <h1>这个页面走丢了</h1>
-  <p>链接可能已失效，或者它从来没有存在过。不如回到首页，继续看看别的工具。</p>
-  <div class="actions">
-    <a class="primary" href="index.html">返回首页</a>
-    <a class="ghost" href="infocard.html">InfoCard</a>
-    <a class="ghost" href="videocc.html">VideoCC</a>
+<header class="top">
+  <a class="brand" href="index.html"><span class="brand-mark">C</span>CYWL01</a>
+  <button class="toggle" id="themeToggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke-linecap="round"/></svg>
+  </button>
+</header>
+<main class="main">
+  <div class="panel">
+    <span class="eyebrow">404 · not found</span>
+    <div class="code" aria-hidden="true">404</div>
+    <h1 class="title">这条链接，没找到落点。</h1>
+    <p class="lead">地址可能少打或多打了一个字符，也可能这个页面已经搬走。回首页看看，两个小工具都还在。</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16M10 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        返回首页
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/CYWL01" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
+        GitHub 仓库
+      </a>
+    </div>
+    <nav class="links" aria-label="站内导航">
+      <a href="infocard.html">InfoCard 剪贴板<span aria-hidden="true">→</span></a>
+      <a href="videocc.html">VideoCC 字幕匹配<span aria-hidden="true">→</span></a>
+      <a href="index.html#about">关于 CYWL01<span aria-hidden="true">→</span></a>
+    </nav>
   </div>
 </main>
+<footer class="foot">© 2026 CYWL01 · 工具与内容仅供个人免费使用 · 字体：Noto Sans SC / Inter（SIL OFL 1.1）</footer>
 <script>
 var b=document.getElementById('themeToggle');
 b.addEventListener('click',function(){

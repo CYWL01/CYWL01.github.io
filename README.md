@@ -78,7 +78,7 @@ python -m http.server 8000
 
 ## 主题与字体
 
-- 三个页面均支持明暗切换，右下角置顶置底按钮跟随主题色。
+- 四个页面均支持明暗切换（404 用右上角圆形按钮，三个主页面用右下角置顶置底按钮），主题色跟随。
 - 共用字体：Noto Sans SC（中文）+ Inter（西文），均遵循 SIL Open Font License 1.1。
 - 字体许可全文见各 HTML 的 `<style>` 开头注释。
 
@@ -111,6 +111,7 @@ python -m http.server 8000
 
 **5. 版权行按页归属，不串场**
 - 首页 `cfoot-meta`：只写 `© 2026 CYWL01 · 工具与内容仅供个人免费使用 · 字体：Noto Sans SC / Inter（SIL OFL 1.1）`。
+- 404 页 `foot`：只写同一句基础版权行，不带任何产品许可。
 - InfoCard 页：上面这句 + `InfoCard 采用 MIT 或 Apache-2.0 双许可。`
 - VideoCC 页：上面这句 + `VideoCC 采用自定义许可（个人免费，禁止售卖与收费分发）。`
 - 不要在某一页提另一个产品的许可，也不要再写“双许可；VideoCC …”这种合并句。
@@ -128,7 +129,7 @@ python -m http.server 8000
 - 标签页仍显示旧图标时，先无痕窗口或硬刷新（Ctrl+F5）再看，不要直接判定部署失败。
 
 **8. 资源**
-- `assets/fonts/`：`cywl-sans-sc.woff2`、`cywl-sans.woff2`，三页共用（index / infocard / videocc），通过相对路径加载（`file://` 打开会被浏览器拦字体，用本地服务器预览）。
+- `assets/fonts/`：`cywl-sans-sc.woff2`、`cywl-sans.woff2`，四页共用（index / infocard / videocc / 404），通过相对路径加载（`file://` 打开会被浏览器拦字体，用本地服务器预览）。
 - `assets/img/`：只保留 `og-card.png`，仅用于 `og:image` / `twitter:image`，页面上不显示。
 - 首页工具卡标题结构固定为 `h3 > span.tool-logo + span.tool-name`，徽标底色取 `--logo-bg`，不要退回纯文本标题。
 
