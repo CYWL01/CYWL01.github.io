@@ -10,7 +10,10 @@
 ├── infocard.html             InfoCard 官网
 ├── videocc.html              VideoCC 官网
 ├── 404.html                  404 页面
-├── favicon.svg               站点图标
+├── favicon.svg               站点图标（红底白 C，主页与 404 使用）
+├── favicon.ico               兜底图标（32×32，apple-touch-icon 与老浏览器）
+├── icon-infocard.svg         InfoCard 标签页图标（蓝底品牌 mark）
+├── icon-videocc.svg          VideoCC 标签页图标（绿底品牌 mark）
 ├── robots.txt
 ├── sitemap.xml
 ├── assets/
@@ -114,12 +117,19 @@ python -m http.server 8000
 - 首页 `meta` 与 `og:description` 同文（89 字）；JSON-LD 的 `WebSite.description` 是站点简介，与它们不同属正常，不要强行统一。
 - 版本号出现在 title 之外的地方要一起改：Hero 按钮、`hero-meta`、`dl-name`、`dl-info`。
 
-**7. 资源**
+**7. 标签页图标（favicon）按页归属，四页各用各的**
+- 标签页图标只由 `<head>` 里的 `<link rel="icon">` 决定，跟页面内的 logo、`.brand-mark` 无关。历史上四页共用一句 `favicon.svg`，结果 InfoCard 和 VideoCC 的标签页全都显示红底白 C 的站点标。
+- 归属固定为：`index.html`、`404.html` → `favicon.svg`；`infocard.html` → `icon-infocard.svg`；`videocc.html` → `icon-videocc.svg`。每页再加一行 `<link rel="apple-touch-icon" href="favicon.ico">`。
+- 三个图标文件里的造型必须直接取自页面已有的品牌图形（InfoCard 的方框 + 竖条 + 亮点、VideoCC 的双胶片 + 字幕线），底色分别用品牌色 `#007AFF`、`#1f754f`，站点标用 `#c1121f`。**不要新设计图形，也不要让三页再指向同一个文件。**
+- SVG 图标是 64×64、`rx=14` 的圆角底，图形本身居中；改图标时 href 的 `?v=` 必须递增（现在是 `?v=2`），否则浏览器和 GitHub Pages CDN 会继续用旧缓存，线上看着像没改。
+- 标签页仍显示旧图标时，先无痕窗口或硬刷新（Ctrl+F5）再看，不要直接判定部署失败。
+
+**8. 资源**
 - `assets/fonts/`：`cywl-sans-sc.woff2`、`cywl-sans.woff2`，两页共用，通过相对路径加载（`file://` 打开会被浏览器拦字体，用本地服务器预览）。
 - `assets/img/`：只保留 `og-card.png`，仅用于 `og:image` / `twitter:image`，页面上不显示。
 - 首页工具卡标题结构固定为 `h3 > span.tool-logo + span.tool-name`，徽标底色取 `--logo-bg`，不要退回纯文本标题。
 
-**8. 提交前自检（四条都要过）**
+**9. 提交前自检（四条都要过）**
 ```powershell
 # 花括号配平
 foreach ($f in "index.html","infocard.html","videocc.html","404.html") {
@@ -128,6 +138,8 @@ foreach ($f in "index.html","infocard.html","videocc.html","404.html") {
 }
 # 死链：应输出 0
 Select-String -Path *.html -Pattern 'CYWL01/releases"|CYWL01#license'
+# 图标归属：四页应各不相同，且都不是同一个 href
+Select-String -Path *.html -Pattern 'rel="icon"' | ForEach-Object { "$($_.Filename): $($_.Line.Trim())" }
 # 未引用图标：应输出空
 #   取 <symbol id="x"> 集合与 <use href="#x"> 集合做差集
 # 死 CSS：应输出空
