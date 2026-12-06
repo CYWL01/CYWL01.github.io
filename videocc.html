@@ -265,8 +265,9 @@ details p{margin:13px 0 0;font-size:14px;line-height:1.8;color:var(--ink-2)}
 /* 商务：整块强调卡 —— 左侧实心按钮，右侧细项清单 */
 /* 合作 / 支持：主站同款结构 —— 卡片标题明显重于条目 + 细线列举（末项无分隔线）+ 按钮按文字宽度 */
 .csup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1060px;margin:0 auto}
-.csup-card{display:flex;flex-direction:column;padding:30px 32px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow-card);transition:border-color .2s,box-shadow .2s}
-.csup-card:hover{border-color:var(--accent)}
+.csup-card{display:flex;flex-direction:column;padding:30px 32px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow-card);transition:transform .35s cubic-bezier(.28,.68,.24,1),border-color .3s,box-shadow .35s}
+.csup-card:hover{transform:translateY(-6px) scale(1.015);border-color:var(--accent);box-shadow:0 26px 52px -30px rgba(0,0,0,.34)}
+[data-theme="dark"] .csup-card:hover{box-shadow:0 26px 52px -30px rgba(0,0,0,.85)}
 .csup-card .ch3{margin-bottom:16px;font-size:24px;font-weight:750;line-height:1.3;letter-spacing:-.015em;color:var(--ink)}
 .csup-lead{font-size:13.5px;line-height:1.8;color:var(--ink-2)}
 .csup-list{list-style:none;margin:18px 0 20px;padding:0;border-top:1px solid var(--line)}
