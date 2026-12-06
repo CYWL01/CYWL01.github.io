@@ -61,7 +61,7 @@ python -m http.server 8000
 
 ## SEO 已实现项
 
-- `title` / `description`（67–89 字）/ `canonical`
+- `title` / `description`（69–89 字）/ `canonical`
 - Open Graph 与 Twitter Card（含 `og:image` 分享图）
 - JSON-LD 结构化数据：首页 WebSite + ItemList，工具页 SoftwareApplication
 - 语义化标签：`header` / `nav` / `main` / `section` / `article` / `footer`
@@ -76,3 +76,61 @@ python -m http.server 8000
 - 三个页面均支持明暗切换，右下角置顶置底按钮跟随主题色。
 - 共用字体：Noto Sans SC（中文）+ Inter（西文），均遵循 SIL Open Font License 1.1。
 - 字体许可全文见各 HTML 的 `<style>` 开头注释。
+
+
+## 维护约定（改动前必读）
+
+这份文件同时约束人和 AI。历史上的问题是：页面被整段覆盖回旧版本后，已修掉的死链、死 CSS、未用图标又复活了。以下条款是判定标准，不是建议。
+
+**0. 不要用历史版本覆盖整页。** 改动请基于当前 `main` 的 `index.html` / `infocard.html` / `videocc.html`，不要把旧备份整段粘回来。改完必须跑文末自检。
+
+**1. 页面与依赖**
+- 全站只有 4 个页面：`index.html`（home）、`infocard.html`、`videocc.html`、`404.html`。URL 路径就是根目录这几个文件，不要再造子目录，也不要做旧路径跳转页。
+- 纯内联 CSS/JS，不引入外部 CSS、JS、图标库或位图截图。界面示意用内联 SVG 画。
+- `data-page` 固定为 `home` / `infocard` / `videocc`；主题键统一 `cywl-theme`。
+
+**2. 样式与标记必须对应**
+- `<style>` 里的每条规则，必须在同一文件的 `class="..."` 中出现；`class="..."` 里用到的类，样式也应存在。
+- 唯一例外：`in`、`show` 是 JS 用 `classList.add/toggle` 动态加的，不写在标记里，**不能当死代码删掉**。
+- 改版时把旧组件样式一起删，不要“留着以后可能用”。确实要预留组件，就在同一次改动里把标记带上。
+
+**3. SVG 图标按需保留**
+- 每页一个 sprite（`<svg class="*-sprite">`），symbol 只保留被 `<use href="#id">` 引用的；增删图标必须成对。
+- 目前 InfoCard 页 11 个、VideoCC 页 5 个 symbol，首页无 sprite。
+
+**4. 页脚外链白名单（只能用这些）**
+- 站内：`index.html`、`infocard.html`、`videocc.html`
+- 站外：`https://github.com/CYWL01`、`/CYWL01/InfoCard`、`/CYWL01/VideoCC`、`/CYWL01/InfoCard/releases`、`/CYWL01/VideoCC/releases`、`/CYWL01/InfoCard/blob/main/LICENSE-MIT`、`/CYWL01/VideoCC/blob/master/LICENSE`
+- **禁止再用**：`https://github.com/CYWL01/releases`（用户级无发布页，404）、`https://github.com/CYWL01#license`（个人主页无 README，锚点不存在）。
+
+**5. 版权行按页归属，不串场**
+- 首页 `cfoot-meta`：只写 `© 2026 CYWL01 · 工具与内容仅供个人免费使用 · 字体：Noto Sans SC / Inter（SIL OFL 1.1）`。
+- InfoCard 页：上面这句 + `InfoCard 采用 MIT 或 Apache-2.0 双许可。`
+- VideoCC 页：上面这句 + `VideoCC 采用自定义许可（个人免费，禁止售卖与收费分发）。`
+- 不要在某一页提另一个产品的许可，也不要再写“双许可；VideoCC …”这种合并句。
+
+**6. 文案三处同步**
+- 工具页改 `description` 时，`<meta name="description">`、`<meta property="og:description">`、JSON-LD 的 `description` 三处必须同一份文字，字数控制在 60–90 字（现为 73 / 69 字）。
+- 首页 `meta` 与 `og:description` 同文（89 字）；JSON-LD 的 `WebSite.description` 是站点简介，与它们不同属正常，不要强行统一。
+- 版本号出现在 title 之外的地方要一起改：Hero 按钮、`hero-meta`、`dl-name`、`dl-info`。
+
+**7. 资源**
+- `assets/fonts/`：`cywl-sans-sc.woff2`、`cywl-sans.woff2`，两页共用，通过相对路径加载（`file://` 打开会被浏览器拦字体，用本地服务器预览）。
+- `assets/img/`：只保留 `og-card.png`，仅用于 `og:image` / `twitter:image`，页面上不显示。
+- 首页工具卡标题结构固定为 `h3 > span.tool-logo + span.tool-name`，徽标底色取 `--logo-bg`，不要退回纯文本标题。
+
+**8. 提交前自检（四条都要过）**
+```powershell
+# 花括号配平
+foreach ($f in "index.html","infocard.html","videocc.html","404.html") {
+  $t = Get-Content $f -Raw
+  "$f {0}/{1}" -f ([regex]::Matches($t,'\{')).Count, ([regex]::Matches($t,'\}')).Count
+}
+# 死链：应输出 0
+Select-String -Path *.html -Pattern 'CYWL01/releases"|CYWL01#license'
+# 未引用图标：应输出空
+#   取 <symbol id="x"> 集合与 <use href="#x"> 集合做差集
+# 死 CSS：应输出空
+#   <style> 里的 .xxx 若在同文件 class="..." 中找不到，且不是 in/show，就是死代码
+```
+本地预览 `python -m http.server 8000`，桌面 1440 与窄屏 700 各看一遍再推。
