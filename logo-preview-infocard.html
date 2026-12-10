@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InfoCard 品牌 Logo 预览</title>
+<style>
+  :root{
+    --ink:#0E2140; --ink-2:#34425F; --muted:#5A6883;
+    --blue:#007AFF; --cyan:#64D2FF; --line:#E2E7EF; --bg:#F5F6F8;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:56px 28px 80px}
+  header{margin-bottom:40px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:600;text-transform:uppercase}
+  h1{margin:10px 0 8px;font-size:40px;line-height:1.2;letter-spacing:-.02em}
+  header p{margin:0;color:var(--ink-2);max-width:660px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+        padding:32px;margin-bottom:20px}
+  .card h2{font-size:14px;margin:0 0 24px;color:var(--muted);font-weight:600;letter-spacing:.06em}
+  .hero{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center}
+  .hero .app{width:180px;height:180px;display:block}
+  .wordmark{display:flex;align-items:center;gap:18px;max-width:520px}
+  .wordmark .wname{font-size:44px;font-weight:700;letter-spacing:-.02em;color:var(--blue)}
+  .row{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+  .tile{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;align-items:center}
+  .tile.light{background:#fff}
+  .tile.dark{background:#14161C;border-color:#2A3040;color:#EAF2FF}
+  .tile svg{display:block}
+  .tile span{font-size:12px;color:var(--muted)}
+  .tile.dark span{color:#A9BAD5}
+  .sizes{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap}
+  .sizes figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .sizes figcaption{font-size:12px;color:var(--muted)}
+  .swatches{display:flex;gap:18px;flex-wrap:wrap}
+  .swatch{width:150px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .swatch i{display:block;height:56px}
+  .swatch div{padding:10px 12px;font-size:12px}
+  .swatch code{display:block;color:var(--muted);font-size:11px}
+  .note{font-size:13px;color:var(--muted);margin:16px 0 0}
+  code{font-family:Consolas,monospace}
+  @media(max-width:720px){
+    .wrap{padding:32px 18px 60px}
+    h1{font-size:30px}
+    .hero{grid-template-columns:1fr;gap:24px;justify-items:center}
+    .wordmark .wname{font-size:32px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">InfoCard · Brand · 2026.12</div>
+    <h1>品牌 Logo / 图标预览</h1>
+    <p>「开口卡片 + 信息竖线 + 定位点」：外框同时是字母 C 与一张展开的卡片，中间竖线是 I / 信息，右侧圆点代表钉住与定位。配色沿用默认系统蓝。</p>
+  </header>
+
+  <section class="card">
+    <h2>01 · 主视觉</h2>
+    <div class="hero">
+      <svg class="app" viewBox="0 0 64 64" role="img" aria-label="InfoCard 应用图标">
+        <rect width="64" height="64" rx="14" fill="#007AFF"/>
+        <g transform="translate(3.84,3.84) scale(0.11)">
+          <path d="M416 192V152Q416 96 360 96H152Q96 96 96 152V360Q96 416 152 416H360Q416 416 416 360V320" stroke="#ffffff" stroke-width="44" stroke-linecap="round" fill="none"/>
+          <rect x="232" y="176" width="48" height="160" rx="24" fill="#ffffff"/>
+          <circle cx="416" cy="256" r="18" fill="#64D2FF"/>
+        </g>
+      </svg>
+      <div class="wordmark">
+        <span class="wname">InfoCard</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>02 · 深浅背景适配</h2>
+    <div class="row">
+      <div class="tile light">
+        <svg viewBox="0 0 64 64" width="112" height="112" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#007AFF"/>
+          <g transform="translate(3.84,3.84) scale(0.11)"><path d="M416 192V152Q416 96 360 96H152Q96 96 96 152V360Q96 416 152 416H360Q416 416 416 360V320" stroke="#ffffff" stroke-width="44" stroke-linecap="round" fill="none"/><rect x="232" y="176" width="48" height="160" rx="24" fill="#ffffff"/><circle cx="416" cy="256" r="18" fill="#64D2FF"/></g>
+        </svg>
+        <span>浅色背景 · 蓝底白标</span>
+      </div>
+      <div class="tile dark">
+        <svg viewBox="0 0 64 64" width="112" height="112" aria-hidden="true">
+          <g transform="translate(3.84,3.84) scale(0.11)"><path d="M416 192V152Q416 96 360 96H152Q96 96 96 152V360Q96 416 152 416H360Q416 416 416 360V320" stroke="#ffffff" stroke-width="44" stroke-linecap="round" fill="none"/><rect x="232" y="176" width="48" height="160" rx="24" fill="#ffffff"/><circle cx="416" cy="256" r="18" fill="#64D2FF"/></g>
+        </svg>
+        <span>深色背景 · 白色版</span>
+      </div>
+      <div class="tile dark">
+        <svg viewBox="0 0 64 64" width="112" height="112" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#007AFF"/>
+          <g transform="translate(3.84,3.84) scale(0.11)"><path d="M416 192V152Q416 96 360 96H152Q96 96 96 152V360Q96 416 152 416H360Q416 416 416 360V320" stroke="#ffffff" stroke-width="44" stroke-linecap="round" fill="none"/><rect x="232" y="176" width="48" height="160" rx="24" fill="#ffffff"/><circle cx="416" cy="256" r="18" fill="#64D2FF"/></g>
+        </svg>
+        <span>深色背景 · 应用图标</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>03 · 小尺寸识别</h2>
+    <div class="sizes">
+      <figure><svg viewBox="0 0 64 64" width="128" height="128" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#007AFF"/><g transform="translate(3.84,3.84) scale(0.11)"><path d="M416 192V152Q416 96 360 96H152Q96 96 96 152V360Q96 416 152 416H360Q416 416 416 360V320" stroke="#ffffff" stroke-width="44" stroke-linecap="round" fill="none"/><rect x="232" y="176" width="48" height="160" rx="24" fill="#ffffff"/><circle cx="416" cy="256" r="18" fill="#64D2FF"/></g></svg><figcaption>128 px</figcaption></figure>
+      <figure><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#007AFF"/><g transform="translate(3.84,3.84) scale(0.11)"><path d="M416 192V152Q416 96 360 96H152Q96 96 96 152V360Q96 416 152 416H360Q416 416 416 360V320" stroke="#ffffff" stroke-width="44" stroke-linecap="round" fill="none"/><rect x="232" y="176" width="48" height="160" rx="24" fill="#ffffff"/><circle cx="416" cy="256" r="18" fill="#64D2FF"/></g></svg><figcaption>64 px</figcaption></figure>
+      <figure><svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#007AFF"/><g transform="translate(3.84,3.84) scale(0.11)"><path d="M416 192V152Q416 96 360 96H152Q96 96 96 152V360Q96 416 152 416H360Q416 416 416 360V320" stroke="#ffffff" stroke-width="44" stroke-linecap="round" fill="none"/><rect x="232" y="176" width="48" height="160" rx="24" fill="#ffffff"/><circle cx="416" cy="256" r="18" fill="#64D2FF"/></g></svg><figcaption>32 px</figcaption></figure>
+      <figure><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#007AFF"/><g transform="translate(3.84,3.84) scale(0.11)"><path d="M416 192V152Q416 96 360 96H152Q96 96 96 152V360Q96 416 152 416H360Q416 416 416 360V320" stroke="#ffffff" stroke-width="44" stroke-linecap="round" fill="none"/><rect x="232" y="176" width="48" height="160" rx="24" fill="#ffffff"/><circle cx="416" cy="256" r="18" fill="#64D2FF"/></g></svg><figcaption>16 px</figcaption></figure>
+    </div>
+    <p class="note">16 px 下仍有开口、竖线与圆点三个特征；正式使用建议不小于 24 px。</p>
+  </section>
+
+  <section class="card">
+    <h2>04 · 色板</h2>
+    <div class="swatches">
+      <div class="swatch"><i style="background:#007AFF"></i><div>主蓝<code>#007AFF</code></div></div>
+      <div class="swatch"><i style="background:#64D2FF"></i><div>定位点 / 冰青<code>#64D2FF</code></div></div>
+      <div class="swatch"><i style="background:#0E2140"></i><div>字标墨色<code>#0E2140</code></div></div>
+      <div class="swatch"><i style="background:#FFFFFF;border-bottom:1px solid #E2E7EF"></i><div>图形底色<code>#FFFFFF</code></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>05 · 已接入位置</h2>
+    <div class="row">
+      <div class="tile light">
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#007AFF"/><g transform="translate(3.84,3.84) scale(0.11)"><path d="M416 192V152Q416 96 360 96H152Q96 96 96 152V360Q96 416 152 416H360Q416 416 416 360V320" stroke="#ffffff" stroke-width="44" stroke-linecap="round" fill="none"/><rect x="232" y="176" width="48" height="160" rx="24" fill="#ffffff"/><circle cx="416" cy="256" r="18" fill="#64D2FF"/></g></svg>
+        <span>导航品牌标</span>
+      </div>
+      <div class="tile light">
+        <svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#007AFF"/><g transform="translate(3.84,3.84) scale(0.11)"><path d="M416 192V152Q416 96 360 96H152Q96 96 96 152V360Q96 416 152 416H360Q416 416 416 360V320" stroke="#ffffff" stroke-width="44" stroke-linecap="round" fill="none"/><rect x="232" y="176" width="48" height="160" rx="24" fill="#ffffff"/><circle cx="416" cy="256" r="18" fill="#64D2FF"/></g></svg>
+        <span>浏览器标签 favicon</span>
+      </div>
+      <div class="tile light">
+        <svg viewBox="0 0 512 512" width="64" height="64" aria-hidden="true"><path d="M416 192V152Q416 96 360 96H152Q96 96 96 152V360Q96 416 152 416H360Q416 416 416 360V320" stroke="#007AFF" stroke-width="44" stroke-linecap="round" fill="none"/><rect x="232" y="176" width="48" height="160" rx="24" fill="#007AFF"/><circle cx="416" cy="256" r="18" fill="#64D2FF"/></svg>
+        <span>官网标题旁图标</span>
+      </div>
+    </div>
+    <p class="note">矢量真源为 <code>icon-infocard.svg</code>；导航与标题旁复用同形 SVG，深色模式切换亮蓝版。</p>
+  </section>
+</div>
+</body>
+</html>
